@@ -24,9 +24,9 @@ class BatchAmountsDeserializeTest {
                           "ongoingAmount":0,"approvedAmount":null,"currency":"USD"}]}
                 """, BatchPaginatedResponse.class);
 
-        assertThat(page.getTotalAmount()).isEqualTo(new BigDecimal("26.75"));
+        assertThat(page.getTotalAmount()).isEquivalentAccordingToCompareTo(new BigDecimal("26.75"));
         assertThat(page.getTotalsByCurrency().get(0).currency()).isEqualTo("USD");
-        assertThat(page.getData().get(0).getCompletedAmount()).isEqualTo(new BigDecimal("26.75"));
+        assertThat(page.getData().get(0).getCompletedAmount()).isEquivalentAccordingToCompareTo(new BigDecimal("26.75"));
         assertThat(page.getData().get(0).getApprovedAmount()).isNull();
         assertThat(page.getData().get(0).getCurrency()).isEqualTo("USD");
     }
@@ -35,7 +35,7 @@ class BatchAmountsDeserializeTest {
     void theBatchDetailKeepsADecimalBatchAmount() throws Exception {
         PaymentBatchDetail detail = JSON.readValue("{\"totalBatchAmount\":52.5,\"currency\":\"USD\"}", PaymentBatchDetail.class);
 
-        assertThat(detail.getTotalBatchAmount()).isEqualTo(new BigDecimal("52.5"));
+        assertThat(detail.getTotalBatchAmount()).isEquivalentAccordingToCompareTo(new BigDecimal("52.5"));
         assertThat(detail.getCurrency()).isEqualTo("USD");
     }
 }
