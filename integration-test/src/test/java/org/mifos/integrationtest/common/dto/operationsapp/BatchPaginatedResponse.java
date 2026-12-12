@@ -15,7 +15,7 @@ public class BatchPaginatedResponse {
     long totalApprovedCount;
     BigDecimal totalApprovedAmount;
     long totalSubBatchesCreated;
-    // per currency, as the bff gives them since PHEE-530 (#181)
+    // per currency, as the bff gives them since PHEE-530 (PHEE-553)
     List<CurrencyTotal> totalsByCurrency;
     List<Batch> data;
 }

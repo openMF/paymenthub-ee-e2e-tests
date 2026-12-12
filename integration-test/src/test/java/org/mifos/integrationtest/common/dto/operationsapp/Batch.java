@@ -30,7 +30,7 @@ public class Batch {
     private Long ongoing;
     private Long failed;
     private Long completed;
-    // decimal amounts since bff PHEE-530 (#181): a Long truncated them or read a null total as 0
+    // decimal amounts since bff PHEE-530 (PHEE-553): a Long truncated them or read a null total as 0
     private BigDecimal totalAmount;
     private BigDecimal ongoingAmount;
     private BigDecimal failedAmount;
